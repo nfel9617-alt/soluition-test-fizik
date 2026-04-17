@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بكالوريا تجريبي - فيزياء مع الحل النموذجي</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            chtml: {
+                scale: 1.1 // تكبير المعادلات قليلاً لزيادة الوضوح
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #2563eb;
+            --success-color: #059669; /* لون التصحيح */
+            --accent-color: #f59e0b;
+            --bg-color: #f8fafc;
+            --text-color: #1f2937;
+            --border-color: #cbd5e1;
+            --point-color: #dc2626; /* لون النقاط في التصحيح */
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 2; /* زيادة التباعد لراحة العين مع المعادلات */
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            border-left: 2px solid var(--border-color);
+            padding-left: 15px;
+            margin-left: 5px;
+            display: flex;
+            gap: 10px;
+        }
+        .control-group:last-child { border-left: none; }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button.btn-sol {
+            background-color: var(--success-color);
+        }
+
+        button:hover { opacity: 0.85; transform: translateY(-1px); }
+
+        button.active-btn {
+            background-color: var(--accent-color);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+        }
+
+        .exam-paper {
+            background: #fff;
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        header h1 { font-size: 24px; margin: 5px 0; font-weight: 800; }
+        header h2 { font-size: 18px; color: var(--secondary-color); margin: 5px 0; }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .content-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exercise-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            background-color: var(--primary-color);
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .sol-title { background-color: var(--success-color); }
+
+        .context-box {
+            background-color: #fffbeb;
+            border: 1px solid #fcd34d;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .questions-list, .answer-list {
+            list-style-type: decimal;
+            padding-right: 20px;
+            font-size: 17px;
+        }
+
+        .questions-list li { margin-bottom: 15px; }
+
+        .answer-list > li {
+            margin-bottom: 25px;
+            background: #f0fdf4;
+            padding: 15px;
+            border-right: 4px solid var(--success-color);
+            border-radius: 4px;
+        }
+
+        .sub-questions { list-style-type: lower-alpha; padding-right: 20px; margin-top: 10px; }
+        .sub-questions li { margin-bottom: 8px; background: none; border: none; padding: 0;}
+
+        .points-badge {
+            background-color: var(--point-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 10px;
+            display: inline-block;
+            direction: rtl;
+        }
+
+        .step {
+            display: block;
+            margin-top: 5px;
+            padding-right: 15px;
+            color: #374151;
+        }
+
+        .math-block {
+            overflow-x: auto;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f8fafc;
+            border-radius: 5px;
+            border: 1px dashed #cbd5e1;
+            text-align: center;
+        }
+
+        .image-placeholder {
+            width: 100%; max-width: 450px; height: 120px;
+            background-color: #e2e8f0; border: 2px dashed #94a3b8;
+            display: flex; align-items: center; justify-content: center;
+            color: #475569; font-weight: bold; margin: 15px auto; border-radius: 8px;
+        }
+
+        /* إعدادات الطباعة */
+        @media print {
+            body { background-color: #fff; padding: 0; }
+            .container { max-width: 100%; }
+            .controls { display: none; }
+            .exam-paper { box-shadow: none; border: none; padding: 0; }
+            .content-section { display: block !important; page-break-before: always; }
+            .content-section:first-of-type { page-break-before: auto; }
+            .answer-list > li { background: transparent; border-right: 2px solid #000; }
+            .math-block { border: none; background: transparent; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="controls">
+            <div class="control-group">
+                <button id="btn-ex1" class="active-btn" onclick="showSection('ex1')">التمرين 1 (RC)</button>
+                <button id="btn-ex2" onclick="showSection('ex2')">التمرين 2 (RL)</button>
+                <button id="btn-ex3" onclick="showSection('ex3')">التمرين 3 (شامل)</button>
+            </div>
+            <div class="control-group">
+                <button id="btn-sol1" class="btn-sol" onclick="showSection('sol1')">حل التـمـريـن 1</button>
+                <button id="btn-sol2" class="btn-sol" onclick="showSection('sol2')">حل التـمـريـن 2</button>
+                <button id="btn-sol3" class="btn-sol" onclick="showSection('sol3')">حل التـمـريـن 3</button>
+            </div>
+            <button onclick="window.print()" style="background-color: #475569;">طباعة 🖨️</button>
+        </div>
+
+        <div class="exam-paper">
+            <header>
+                <h1>منصة نوفل التعليمية - التحضير للبكالوريا</h1>
+                <h2>موضوع شامل في الفيزياء مع التصحيح: وحدة الظواهر الكهربائية (RC & RL)</h2>
+            </header>
+
+            <div id="ex1" class="content-section active">
+                <div class="exercise-title">التمرين الأول: دراسة ثنائي القطب RC <span>(06 نقاط)</span></div>
+                <div class="context-box">
+                    لغرض تحديد سعة مكثفة غير معروفة \( C \)، ننجز دارة كهربائية تتكون على التسلسل من: مولد للتوتر الثابت \( E = 12 \text{ V} \)، ناقل أومي مقاومته \( R = 1 \text{ k}\Omega \)، المكثفة المذكورة، وقاطعة \( K \).
+                </div>
+                <ol class="questions-list">
+                    <li>ارسم مخطط الدارة الكهربائية، موضحاً عليه جهة التيار الكهربائي والأسهم الممثلة للتوترات \( u_R \) و \( u_C \).</li>
+                    <li>بين كيف يتم ربط راسم الاهتزاز المهبطي لمعاينة التوتر بين طرفي المكثفة \( u_C(t) \).</li>
+                    <li>بتطبيق قانون جمع التوترات، أثبت أن المعادلة التفاضلية التي يحققها التوتر \( u_C(t) \) تكتب بالشكل: 
+                        <div class="math-block">
+                            \[ \frac{du_C}{dt} + \frac{1}{RC} u_C = \frac{E}{RC} \]
+                        </div>
+                    </li>
+                    <li>تقبل هذه المعادلة حلاً من الشكل: \( u_C(t) = A(1 - e^{-\alpha t}) \).
+                        <ul class="sub-questions">
+                            <li>أوجد عبارتي الثابتين \( A \) و \( \alpha \) بدلالة مميزات الدارة.</li>
+                            <li>استنتج عبارة شدة التيار الكهربائي \( i(t) \) المار في الدارة.</li>
+                        </ul>
+                    </li>
+                    <li>بواسطة برمجية مناسبة، تمكنا من رسم منحنى تطور التوتر \( u_C(t) \)، حيث وجدنا أن المماس عند اللحظة \( t = 0 \) يقطع المماس المقارب الأفقي عند اللحظة \( t = 10 \text{ ms} \).
+                        <ul class="sub-questions">
+                            <li>ماذا تمثل هذه اللحظة فيزيائياً؟</li>
+                            <li>احسب سعة المكثفة \( C \).</li>
+                            <li>احسب الطاقة الأعظمية المخزنة في المكثفة \( E_{C(max)} \).</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div id="ex2" class="content-section">
+                <div class="exercise-title">التمرين الثاني: دراسة ثنائي القطب RL <span>(06 نقاط)</span></div>
+                <div class="context-box">
+                    لدراسة تأثير وشيعة ذاتيتها \( L \) ومقاومتها الداخلية \( r \) على مرور التيار الكهربائي، ننجز دارة تتألف من: مولد توتر مثالي قوته المحركة \( E = 6 \text{ V} \)، وشيعة \( (L, r) \)، ناقل أومي \( R = 40\ \Omega \)، وقاطعة \( K \).
+                </div>
+                <ol class="questions-list">
+                    <li>نغلق القاطعة في اللحظة \( t = 0 \). ما هو دور الوشيعة في الدارة عند غلق القاطعة؟</li>
+                    <li>بتطبيق قانون جمع التوترات، أوجد المعادلة التفاضلية التي تحققها شدة التيار \( i(t) \).</li>
+                    <li>إذا علمت أن حل المعادلة التفاضلية يعطى بالعبارة: \( i(t) = I_0 (1 - e^{-\frac{t}{\tau}}) \).
+                        <ul class="sub-questions">
+                            <li>أعط عبارة كل من شدة التيار الأعظمية \( I_0 \) وثابت الزمن \( \tau \).</li>
+                            <li>بين بالتحليل البعدي أن لـ \( \tau \) بعداً زمنياً.</li>
+                        </ul>
+                    </li>
+                    <li>أثناء التجربة، تم قياس التوتر بين طرفي الوشيعة في النظام الدائم فوجد \( U_{L(\infty)} = 1.2 \text{ V} \).
+                        <ul class="sub-questions">
+                            <li>احسب المقاومة الداخلية للوشيعة \( r \).</li>
+                            <li>إذا كان ثابت الزمن للدارة هو \( \tau = 2 \text{ ms} \)، احسب ذاتية الوشيعة \( L \).</li>
+                        </ul>
+                    </li>
+                    <li>احسب الطاقة المغناطيسية المخزنة في الوشيعة في النظام الدائم.</li>
+                </ol>
+            </div>
+
+            <div id="ex3" class="content-section">
+                <div class="exercise-title">التمرين الثالث: دراسة استجابة ثنائي القطب RC و RL <span>(08 نقاط)</span></div>
+                <div class="context-box">
+                    نهدف من خلال هذا التمرين إلى دراسة تطور المقادير الكهربائية في كل من المكثفة والوشيعة. نحقق التركيب التجريبي الذي يتكون من: <br>
+                    - مولد توتر مثالي قوته المحركة \( E \).<br>
+                    - ناقلين أوميين مقاومتهما: \( R_1 = 100\ \Omega \) و \( R_2 \) مجهولة.<br>
+                    - مكثفة غير مشحونة سعتها \( C \).<br>
+                    - وشيعة ذاتيتها \( L \) ومقاومتها الداخلية \( r = 10\ \Omega \).<br>
+                    - بادلة (مفتاح مزدوج) \( K \).
+                </div>
+
+                <div class="image-placeholder">
+                    [مخطط الدارة: البادلة K في الوضع 1 (RC) والوضع 2 (RL)]
+                </div>
+
+                <h3 style="color: var(--secondary-color);">الجزء الأول: دراسة دارة الشحن (RC)</h3>
+                <p>نضع البادلة \( K \) في الوضع (1) عند اللحظة \( t = 0 \).</p>
+                <ol class="questions-list">
+                    <li>أعد رسم الجزء المعني من الدارة مبيناً عليه جهة التيار والأسهم الممثلة للتوترات \( u_{R1} \) و \( u_C \).</li>
+                    <li>بتطبيق قانون جمع التوترات، أثبت أن المعادلة التفاضلية للتوتّر بين طرفي المكثفة \( u_C(t) \) تكتب من الشكل: 
+                        <div class="math-block">
+                            \[ \frac{du_C}{dt} + \frac{1}{\tau_1} u_C = \frac{E}{\tau_1} \]
+                        </div> 
+                        مع إعطاء عبارة \( \tau_1 \).
+                    </li>
+                    <li>مكنت المتابعة الزمنية من الحصول على بيان التوتر \( u_C(t) \). من خلال قراءة البيان وجدنا أن قيمته العظمى هي \( 12 \text{ V} \)، وأن المماس عند المبدأ يقطع خط النظام الدائم عند القيمة \( t = 0.02 \text{ s} \).
+                        <ul class="sub-questions">
+                            <li>استنتج قيمة القوة المحركة الكهربائية للمولد \( E \).</li>
+                            <li>استخرج قيمة ثابت الزمن \( \tau_1 \)، ثم احسب سعة المكثفة \( C \).</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h3 style="color: var(--secondary-color);">الجزء الثاني: دراسة دارة الوشيعة (RL)</h3>
+                <p>بعد شحن المكثفة كلياً، نؤرجح البادلة \( K \) إلى الوضع (2) عند لحظة نعتبرها مبدأ جديداً للأزمنة \( t = 0 \).</p>
+                <ol class="questions-list" start="4">
+                    <li>ما الظاهرة الفيزيائية التي تحدث للتيار الكهربائي في هذه الدارة؟</li>
+                    <li>أثبت أن المعادلة التفاضلية التي تحققها شدة التيار الكهربائي \( i(t) \) تعطى بالعلاقة:
+                        <div class="math-block">
+                            \[ \frac{di}{dt} + \left(\frac{R_2 + r}{L}\right) i = \frac{E}{L} \]
+                        </div>
+                    </li>
+                    <li>يعطى حل هذه المعادلة التفاضلية بالعبارة: \( i(t) = I_0 (1 - e^{-\frac{t}{\tau_2}}) \).
+                        <ul class="sub-questions">
+                            <li>أعط عبارة شدة التيار الأعظمية \( I_0 \).</li>
+                            <li>إذا علمنا أن شدة التيار تثبت في النظام الدائم عند القيمة \( I_0 = 0.2 \text{ A} \). استنتج المقاومة المكافئة للدارة، ثم احسب قيمة المقاومة المجهولة \( R_2 \).</li>
+                            <li>إذا كان ثابت الزمن للدارة الثانية هو \( \tau_2 = 0.01 \text{ s} \)، احسب ذاتية الوشيعة \( L \).</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h3 style="color: var(--secondary-color);">الجزء الثالث: دراسة طاقوية</h3>
+                <ol class="questions-list" start="7">
+                    <li>احسب الطاقة الأعظمية \( E_{C(max)} \) المخزنة في المكثفة عند نهاية الشحن.</li>
+                    <li>احسب الطاقة الأعظمية المغناطيسية \( E_{L(max)} \) المخزنة في الوشيعة في النظام الدائم.</li>
+                </ol>
+            </div>
+
+            <div id="sol1" class="content-section">
+                <div class="exercise-title sol-title">التصحيح النموذجي: التمرين الأول (RC) <span>(المجموع: 06 نقاط)</span></div>
+                <ol class="answer-list">
+                    <li><strong>رسم مخطط الدارة:</strong> <span class="points-badge">0.75 ن</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> رسم الدارة بشكل صحيح (مولد، قاطعة، ناقل أومي، مكثفة على التسلسل).</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> تحديد جهة التيار \( i \) (من القطب الموجب نحو القطب السالب).</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> تمثيل التوترات بأسهم عكس جهة التيار: \( u_R \) و \( u_C \).</span>
+                    </li>
+                    
+                    <li><strong>ربط راسم الاهتزاز المهبطي:</strong> <span class="points-badge">0.5 ن</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> لمعاينة التوتر \( u_C(t) \)، نربط المدخل الأرضي بالقطب السالب للمكثفة، ونربط المدخل \( Y_1 \) بالقطب الموجب للمكثفة.</span>
+                    </li>
+
+                    <li><strong>إثبات المعادلة التفاضلية للتوتر \( u_C(t) \):</strong> <span class="points-badge">1.0 ن</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> حسب قانون جمع التوترات: \( u_R(t) + u_C(t) = E \)</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> نعلم أن: \( u_R(t) = R \cdot i(t) \) و \( i(t) = \frac{dq}{dt} = C\frac{du_C}{dt} \)</span>
+                        <span class="step">بالتعويض: \( RC \frac{du_C}{dt} + u_C = E \)</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> بقسمة الطرفين على \( RC \) نجد المطلوب:
+                            \[ \frac{du_C}{dt} + \frac{1}{RC} u_C = \frac{E}{RC} \]
+                        </span>
+                    </li>
+
+                    <li><strong>إيجاد الثوابت واستنتاج عبارة التيار:</strong>
+                        <ul class="sub-questions">
+                            <li><strong>أ) إيجاد \( A \) و \( \alpha \):</strong> <span class="points-badge">1.0 ن</span>
+                                <span class="step">لدينا الحل: \( u_C(t) = A - A e^{-\alpha t} \). نشتق: \( \frac{du_C}{dt} = A \alpha e^{-\alpha t} \) <span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span></span>
+                                <span class="step">نعوض في المعادلة: \( A \alpha e^{-\alpha t} + \frac{A - A e^{-\alpha t}}{RC} = \frac{E}{RC} \)</span>
+                                <span class="step">نستخرج العامل المشترك: \( A e^{-\alpha t} \left(\alpha - \frac{1}{RC}\right) + \frac{A}{RC} = \frac{E}{RC} \) <span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span></span>
+                                <span class="step">بالمطابقة يجب أن يكون: \( \alpha - \frac{1}{RC} = 0 \Rightarrow \alpha = \frac{1}{RC} \) <span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span></span>
+                                <span class="step">و \( \frac{A}{RC} = \frac{E}{RC} \Rightarrow A = E \) <span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span></span>
+                            </li>
+                            <li><strong>ب) استنتاج عبارة \( i(t) \):</strong> <span class="points-badge">0.5 ن</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> \( i(t) = C \frac{du_C}{dt} = C \left(E \cdot \frac{1}{RC} e^{-\frac{t}{RC}}\right) \Rightarrow i(t) = \frac{E}{R} e^{-\frac{t}{RC}} \)</span>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li><strong>استغلال البيان:</strong>
+                        <ul class="sub-questions">
+                            <li><strong>أ) المعنى الفيزيائي:</strong> <span class="points-badge">0.5 ن</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> اللحظة \( t = 10 \text{ ms} \) تمثل ثابت الزمن للدارة \( \tau = RC \).</span>
+                            </li>
+                            <li><strong>ب) حساب سعة المكثفة \( C \):</strong> <span class="points-badge">0.75 ن</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> من البيان \( \tau = 10 \text{ ms} = 0.01 \text{ s} \)</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> \( \tau = R \cdot C \Rightarrow C = \frac{\tau}{R} = \frac{0.01}{1000} \)</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> النتيجة: \( C = 10^{-5} \text{ F} = 10\ \mu\text{F} \)</span>
+                            </li>
+                            <li><strong>ج) حساب الطاقة الأعظمية \( E_{C(max)} \):</strong> <span class="points-badge">1.0 ن</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> القانون: \( E_{C(max)} = \frac{1}{2} C E^2 \)</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> التعويض: \( E_{C(max)} = \frac{1}{2} \cdot 10^{-5} \cdot (12)^2 = 7.2 \times 10^{-4} \text{ J} \)</span>
+                            </li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div id="sol2" class="content-section">
+                <div class="exercise-title sol-title">التصحيح النموذجي: التمرين الثاني (RL) <span>(المجموع: 06 نقاط)</span></div>
+                <ol class="answer-list">
+                    <li><strong>دور الوشيعة:</strong> <span class="points-badge">0.5 ن</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> تعارض (تمانع) الوشيعة التغير المفاجئ لشدة التيار الكهربائي عند غلق القاطعة، مما يؤدي إلى تأخر بلوغه النظام الدائم.</span>
+                    </li>
+
+                    <li><strong>المعادلة التفاضلية لشدة التيار \( i(t) \):</strong> <span class="points-badge">1.0 ن</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> حسب قانون جمع التوترات: \( u_L(t) + u_R(t) = E \)</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> بالتعويض: \( \left(L\frac{di}{dt} + r \cdot i\right) + R \cdot i = E \)</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> بالترتيب والقسمة على \( L \):
+                            \[ \frac{di}{dt} + \frac{R+r}{L} i = \frac{E}{L} \]
+                        </span>
+                    </li>
+
+                    <li><strong>حل المعادلة والتحليل البعدي:</strong>
+                        <ul class="sub-questions">
+                            <li><strong>أ) عبارة \( I_0 \) و \( \tau \):</strong> <span class="points-badge">1.0 ن</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> شدة التيار الأعظمية: \( I_0 = \frac{E}{R+r} \)</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> ثابت الزمن: \( \tau = \frac{L}{R+r} \)</span>
+                            </li>
+                            <li><strong>ب) التحليل البعدي لـ \( \tau \):</strong> <span class="points-badge">1.0 ن</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> لدينا البعد: \( [\tau] = \frac{[L]}{[R]} \)</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> من علاقة الوشيعة: \( [U] = [L] \frac{[I]}{[t]} \Rightarrow [L] = \frac{[U] \cdot [t]}{[I]} \)</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> من قانون أوم: \( [U] = [R] \cdot [I] \Rightarrow [R] = \frac{[U]}{[I]} \)</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> بالتعويض: \( [\tau] = \frac{\frac{[U] \cdot [t]}{[I]}}{\frac{[U]}{[I]}} = [t] \) (إذن لـ \( \tau \) بعد زمني وحدته الثانية).</span>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li><strong>دراسة النظام الدائم:</strong>
+                        <ul class="sub-questions">
+                            <li><strong>أ) حساب المقاومة الداخلية \( r \):</strong> <span class="points-badge">1.0 ن</span>
+                                <span class="step">في النظام الدائم \( \left(\frac{di}{dt}=0\right) \)، التوتر بين طرفي الوشيعة: \( U_{L(\infty)} = r \cdot I_0 \)</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> نحسب أولاً \( I_0 \): \( E = R \cdot I_0 + U_{L(\infty)} \Rightarrow I_0 = \frac{E - U_{L(\infty)}}{R} = \frac{6 - 1.2}{40} = 0.12 \text{ A} \)</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> نستنتج \( r \): \( r = \frac{U_{L(\infty)}}{I_0} = \frac{1.2}{0.12} = 10\ \Omega \)</span>
+                            </li>
+                            <li><strong>ب) حساب ذاتية الوشيعة \( L \):</strong> <span class="points-badge">0.5 ن</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> \( \tau = \frac{L}{R+r} \Rightarrow L = \tau \cdot (R+r) = 2 \times 10^{-3} \times (40 + 10) = 0.1 \text{ H} \)</span>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li><strong>الطاقة المغناطيسية الأعظمية:</strong> <span class="points-badge">1.0 ن</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> القانون: \( E_{L(\infty)} = \frac{1}{2} L I_0^2 \)</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> التعويض: \( E_{L(\infty)} = \frac{1}{2} \cdot 0.1 \cdot (0.12)^2 = 7.2 \times 10^{-4} \text{ J} \)</span>
+                    </li>
+                </ol>
+            </div>
+
+            <div id="sol3" class="content-section">
+                <div class="exercise-title sol-title">التصحيح النموذجي: التمرين الثالث (شامل) <span>(المجموع: 08 نقاط)</span></div>
+                
+                <h3 style="color: var(--success-color);">الجزء الأول: دارة الشحن (RC)</h3>
+                <ol class="answer-list">
+                    <li><strong>رسم الدارة المعنية:</strong> <span class="points-badge">0.5 ن</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> رسم المولد \( E \) موصول بالمقاومة \( R_1 \) والمكثفة \( C \)، وتوضيح أسهم التوترات عكس التيار.</span>
+                    </li>
+                    
+                    <li><strong>المعادلة التفاضلية لـ \( u_C(t) \):</strong> <span class="points-badge">1.0 ن</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> \( u_{R1} + u_C = E \Rightarrow R_1 C \frac{du_C}{dt} + u_C = E \)</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> بالقسمة على \( R_1 C \): \( \frac{du_C}{dt} + \frac{1}{R_1 C} u_C = \frac{E}{R_1 C} \)</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> بالمطابقة نجد: \( \tau_1 = R_1 C \).</span>
+                    </li>
+
+                    <li><strong>استغلال البيان:</strong>
+                        <ul class="sub-questions">
+                            <li><strong>استنتاج \( E \):</strong> <span class="points-badge">0.5 ن</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> في النظام الدائم \( u_{C(max)} = E \). من المعطيات القيمة العظمى هي \( 12\text{V} \)، إذن \( E = 12\text{V} \).</span>
+                            </li>
+                            <li><strong>استخراج \( \tau_1 \) وحساب \( C \):</strong> <span class="points-badge">1.0 ن</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> نقطة تقاطع مماس المبدأ مع خط النظام الدائم هي \( \tau_1 = 0.02 \text{ s} \).</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> حساب السعة: \( C = \frac{\tau_1}{R_1} = \frac{0.02}{100} = 2 \times 10^{-4} \text{ F} = 200\ \mu\text{F} \).</span>
+                            </li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h3 style="color: var(--success-color);">الجزء الثاني: دارة الوشيعة (RL)</h3>
+                <ol class="answer-list" start="4">
+                    <li><strong>الظاهرة الفيزيائية:</strong> <span class="points-badge">0.5 ن</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> ظاهرة إقامة (تأسيس) التيار الكهربائي في تحريضية.</span>
+                    </li>
+
+                    <li><strong>المعادلة التفاضلية لـ \( i(t) \):</strong> <span class="points-badge">1.0 ن</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> \( u_{R2} + u_L = E \)</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> \( R_2 i + L\frac{di}{dt} + r i = E \Rightarrow L\frac{di}{dt} + (R_2 + r)i = E \)</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> بقسمة الطرفين على \( L \): \( \frac{di}{dt} + \left(\frac{R_2 + r}{L}\right) i = \frac{E}{L} \)</span>
+                    </li>
+
+                    <li><strong>استغلال الحل والنظام الدائم:</strong>
+                        <ul class="sub-questions">
+                            <li><strong>عبارة \( I_0 \):</strong> <span class="points-badge">0.5 ن</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> \( I_0 = \frac{E}{R_2 + r} \)</span>
+                            </li>
+                            <li><strong>المقاومة المكافئة واستنتاج \( R_2 \):</strong> <span class="points-badge">1.0 ن</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> المقاومة المكافئة: \( R_{eq} = \frac{E}{I_0} = \frac{12}{0.2} = 60\ \Omega \).</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> بما أن \( R_{eq} = R_2 + r \Rightarrow R_2 = 60 - 10 = 50\ \Omega \).</span>
+                            </li>
+                            <li><strong>حساب ذاتية الوشيعة \( L \):</strong> <span class="points-badge">0.5 ن</span>
+                                <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> \( \tau_2 = \frac{L}{R_2 + r} \Rightarrow L = \tau_2 \cdot (R_2 + r) = 0.01 \times 60 = 0.6 \text{ H} \)</span>
+                            </li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h3 style="color: var(--success-color);">الجزء الثالث: دراسة طاقوية</h3>
+                <ol class="answer-list" start="7">
+                    <li><strong>حساب الطاقة في المكثفة \( E_{C(max)} \):</strong> <span class="points-badge">0.75 ن</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> \( E_{C(max)} = \frac{1}{2} C E^2 \)</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> \( E_{C(max)} = 0.5 \times (2 \times 10^{-4}) \times 12^2 = 0.0144 \text{ J} = 14.4 \text{ mJ} \)</span>
+                    </li>
+                    <li><strong>حساب الطاقة في الوشيعة \( E_{L(max)} \):</strong> <span class="points-badge">0.75 ن</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.25 ن)</span> \( E_{L(max)} = \frac{1}{2} L I_0^2 \)</span>
+                        <span class="step"><span style="color: var(--point-color); font-weight: bold;">(0.50 ن)</span> \( E_{L(max)} = 0.5 \times 0.6 \times (0.2)^2 = 0.012 \text{ J} = 12.0 \text{ mJ} \)</span>
+                    </li>
+                </ol>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // إخفاء كل الأقسام
+            document.querySelectorAll('.content-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            // إزالة التنسيق النشط من جميع الأزرار
+            document.querySelectorAll('.controls button').forEach(btn => {
+                btn.classList.remove('active-btn');
+            });
+            
+            // إظهار القسم المطلوب وتفعيل الزر الخاص به
+            document.getElementById(sectionId).classList.add('active');
+            document.getElementById('btn-' + sectionId).classList.add('active-btn');
+        }
+    </script>
+</body>
+</html>
